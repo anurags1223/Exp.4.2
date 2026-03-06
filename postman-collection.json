@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "Card Collection API",
+    "description": "RESTful API for managing playing card collections",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bicycle Playing Card\",\n  \"suit\": \"Hearts\",\n  \"rank\": \"A\",\n  \"quantity\": 1,\n  \"condition\": \"Mint\",\n  \"year\": 2023,\n  \"value\": 50,\n  \"notes\": \"First edition\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cards",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Cards",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/cards",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Card by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/cards/{{cardId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "{{cardId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Cards by Suit",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/cards/suit/Hearts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "suit",
+            "Hearts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Cards",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/search?name=Bicycle&suit=Hearts&minValue=0&maxValue=100",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Bicycle"
+            },
+            {
+              "key": "suit",
+              "value": "Hearts"
+            },
+            {
+              "key": "minValue",
+              "value": "0"
+            },
+            {
+              "key": "maxValue",
+              "value": "100"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Card (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bicycle Playing Card Updated\",\n  \"suit\": \"Diamonds\",\n  \"rank\": \"K\",\n  \"quantity\": 2,\n  \"condition\": \"Near Mint\",\n  \"year\": 2023,\n  \"value\": 75,\n  \"notes\": \"Updated notes\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cards/{{cardId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "{{cardId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Partial Update Card (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 3,\n  \"value\": 100\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cards/{{cardId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "{{cardId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Card",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/api/cards/{{cardId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "{{cardId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/statistics",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "statistics"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bulk Import Cards",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cards\": [\n    {\n      \"name\": \"Tally-Ho Circle Back\",\n      \"suit\": \"Hearts\",\n      \"rank\": \"A\",\n      \"quantity\": 1,\n      \"condition\": \"Mint\",\n      \"year\": 2020,\n      \"value\": 45\n    },\n    {\n      \"name\": \"Bicycle Rider Back\",\n      \"suit\": \"Spades\",\n      \"rank\": \"K\",\n      \"quantity\": 2,\n      \"condition\": \"Excellent\",\n      \"year\": 2019,\n      \"value\": 30\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cards/bulk/import",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards",
+            "bulk",
+            "import"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete All Cards",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/api/cards",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cards"
+          ]
+        }
+      }
+    }
+  ]
+}
